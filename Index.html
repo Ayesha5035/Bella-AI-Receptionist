@@ -73,14 +73,20 @@
     color:var(--ivory-dim);
     font-size:15.5px;
     line-height:1.6;
-    margin:0 0 44px;
+    margin:0 0 40px;
+  }
+
+  .call-row{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    margin-bottom:18px;
   }
 
   button.receiver{
     position:relative;
     width:132px;
     height:132px;
-    margin-bottom:20px;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -141,10 +147,33 @@
     box-shadow:0 0 0 1px rgba(192,86,74,0.3), inset 0 1px 0 rgba(244,238,226,0.08), 0 0 24px -4px rgba(192,86,74,0.4);
   }
 
+  /* Mute toggle — sits inline with the text input, next to send.
+     Uses #muteBtn (ID specificity) so the generic ".text-row button"
+     rule above can't silently override its background/icon color. */
+  #muteBtn.mute{
+    width:40px;
+    height:40px;
+    flex-shrink:0;
+    border-radius:10px;
+    background:rgba(244,238,226,0.05) !important;
+    border:1px solid var(--line);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    color:var(--ivory-dim);
+    transition:background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+    opacity:0;
+  }
+  #muteBtn.mute.visible{ display:flex; opacity:1; }
+  #muteBtn.mute:hover{ background:rgba(244,238,226,0.1) !important; }
+  #muteBtn.mute.muted{ background:rgba(192,86,74,0.15) !important; border-color:rgba(192,86,74,0.5); color:var(--red); }
+  #muteBtn.mute svg{ width:17px; height:17px; stroke:currentColor; }
+
   .status{
     font-size:13.5px;
     color:var(--ivory-dim);
-    margin:0 0 40px;
+    margin:0 0 28px;
     min-height:18px;
     text-align:center;
     transition:color 0.25s ease;
@@ -177,19 +206,27 @@
     margin:0 0 28px;
     display:none;
     opacity:0;
+    text-align:center;
     transition:opacity 0.3s ease;
   }
   .mic-label.visible{ display:block; opacity:1; }
 
-  .transcript{
+  .card{
     width:100%;
     max-width:440px;
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+  }
+
+  .transcript{
+    width:100%;
     min-height:56px;
     max-height:280px;
     overflow-y:auto;
     background:var(--panel);
     border:1px solid var(--line);
-    border-radius:14px;
+    border-radius:14px 14px 0 0;
     padding:16px 18px;
     display:none;
     flex-direction:column;
@@ -197,6 +234,7 @@
     box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
   }
   .transcript.visible{ display:flex; }
+  .transcript.solo{ border-radius:14px; }
   .line{
     font-size:13.5px;
     line-height:1.5;
@@ -219,6 +257,60 @@
     margin-bottom:2px;
   }
   .line.user .who{ color:var(--gold); }
+
+  /* Text input row — only shown once a call is live */
+  .text-row{
+    display:none;
+    width:100%;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-top:none;
+    border-radius:0 0 14px 14px;
+    padding:10px;
+    gap:8px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .text-row.visible{ display:flex; }
+  .text-row input{
+    flex:1;
+    background:rgba(244,238,226,0.05);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:11px 14px;
+    color:var(--ivory);
+    font-family:'Manrope', sans-serif;
+    font-size:13.5px;
+    outline:none;
+    transition:border-color 0.2s ease;
+  }
+  .text-row input::placeholder{ color:var(--ivory-dim); opacity:0.7; }
+  .text-row input:focus{ border-color:rgba(201,162,75,0.5); }
+  .text-row button{
+    width:40px;
+    height:40px;
+    flex-shrink:0;
+    border-radius:10px;
+    border:none;
+    background:var(--gold);
+    color:var(--charcoal);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:background 0.2s ease, opacity 0.2s ease;
+  }
+  .text-row button:hover{ background:#DAB35E; }
+  .text-row button:disabled{ opacity:0.4; cursor:default; }
+  .text-row svg{ width:16px; height:16px; }
+
+  .hint{
+    font-size:12px;
+    color:var(--ivory-dim);
+    opacity:0.7;
+    text-align:center;
+    margin:12px 0 0;
+    max-width:400px;
+  }
 
   .details{
     width:100%;
@@ -286,23 +378,47 @@
 
   <div class="eyebrow">Bella Luxe Salon · Sydney</div>
   <h1>Talk to <em>Bella</em>,<br>your virtual receptionist</h1>
-  <p class="sub">Book a haircut, colour, or spa treatment — any time, day or night. Bella checks live availability and confirms by SMS.</p>
+  <p class="sub">Book a haircut, colour, or spa treatment — by voice or text, any time, day or night. Bella checks live availability and confirms by SMS.</p>
 
-  <button id="callBtn" class="receiver" type="button" aria-label="Call Bella">
-    <div class="ring"></div>
-    <div class="ring"></div>
-    <div class="ring"></div>
-    <div class="core">
-      <svg id="callIcon" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.5 4.5a1 1 0 0 1-.24 1.05l-1.6 1.6a12 12 0 0 0 6.29 6.29l1.6-1.6a1 1 0 0 1 1.05-.24l4.5 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2h-1C9.4 21 3 14.6 3 6V5Z"/>
-      </svg>
-    </div>
-  </button>
+  <div class="call-row">
+    <button id="callBtn" class="receiver" type="button" aria-label="Call Bella">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="core">
+        <svg id="callIcon" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.5 4.5a1 1 0 0 1-.24 1.05l-1.6 1.6a12 12 0 0 0 6.29 6.29l1.6-1.6a1 1 0 0 1 1.05-.24l4.5 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2h-1C9.4 21 3 14.6 3 6V5Z"/>
+        </svg>
+      </div>
+    </button>
+
+  </div>
+
   <div id="status" class="status">Loading...</div>
   <div id="micMeter" class="mic-meter"><div id="micMeterFill" class="mic-meter-fill"></div></div>
   <div id="micLabel" class="mic-label">Mic input — speak and watch this bar</div>
 
-  <div id="transcript" class="transcript"></div>
+  <div class="card">
+    <div id="transcript" class="transcript"></div>
+    <div id="textRow" class="text-row">
+      <input id="textInput" type="text" placeholder="Not comfortable talking? Type here instead..." autocomplete="off" />
+      <button id="sendBtn" type="button" aria-label="Send message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+      <button id="muteBtn" class="mute" type="button" aria-label="Mute microphone">
+        <svg id="muteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v1a7 7 0 0 1-14 0v-1"/>
+          <line x1="12" y1="18" x2="12" y2="22"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <p id="hint" class="hint">Start the call, then speak or type — Bella replies by voice either way. Tap the mic icon to mute yourself and switch to typing only.</p>
 
   <div class="details">
     <div>
@@ -315,20 +431,26 @@
     </div>
   </div>
 
-  <footer>Bella Luxe Salon — voice bookings powered by your AI receptionist.</footer>
+  <footer>Bella Luxe Salon — voice &amp; text bookings powered by your AI receptionist.</footer>
 
   <script type="module">
     const statusEl = document.getElementById("status");
     const callBtn = document.getElementById("callBtn");
+    const muteBtn = document.getElementById("muteBtn");
     const transcriptEl = document.getElementById("transcript");
     const micMeter = document.getElementById("micMeter");
     const micMeterFill = document.getElementById("micMeterFill");
     const micLabel = document.getElementById("micLabel");
+    const textRow = document.getElementById("textRow");
+    const textInput = document.getElementById("textInput");
+    const sendBtn = document.getElementById("sendBtn");
 
     let vapiClient = null;
     let inCall = false;
+    let isMuted = false;
     let meterAudioCtx = null;
     let meterRAF = null;
+    let meterStream = null;
 
     function setStatus(text, isError){
       statusEl.textContent = text;
@@ -374,7 +496,6 @@
         }
         tick();
 
-        // Keep this raw stream only for metering; stop it when the call ends
         return stream;
       } catch (err) {
         console.error("Mic meter error:", err);
@@ -383,15 +504,53 @@
     }
 
     function stopMicMeter(stream){
-      if (meterRAF) cancelAnimationFrame(meterRAF);
-      if (meterAudioCtx) meterAudioCtx.close();
+      if (meterRAF) { cancelAnimationFrame(meterRAF); meterRAF = null; }
+      if (meterAudioCtx && meterAudioCtx.state !== "closed") {
+        try { meterAudioCtx.close(); } catch (e) { /* already closing/closed — ignore */ }
+      }
+      meterAudioCtx = null;
       if (stream) stream.getTracks().forEach((t) => t.stop());
       micMeter.classList.remove("visible");
       micLabel.classList.remove("visible");
       micMeterFill.style.width = "0%";
     }
 
-    let meterStream = null;
+    function showTextRow(show){
+      textRow.classList.toggle("visible", show);
+      transcriptEl.classList.toggle("solo", false);
+      muteBtn.classList.toggle("visible", show);
+    }
+
+    function sendTypedMessage(){
+      const value = textInput.value.trim();
+      if (!value || !inCall || !vapiClient) return;
+      addLine("You", value);
+      vapiClient.send({
+        type: "add-message",
+        message: { role: "user", content: value },
+      });
+      textInput.value = "";
+    }
+
+    sendBtn.addEventListener("click", sendTypedMessage);
+    textInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        sendTypedMessage();
+      }
+    });
+
+    muteBtn.addEventListener("click", () => {
+      if (!vapiClient || !inCall) return;
+      const next = !isMuted;
+      vapiClient.setMuted(next);
+      // Read the SDK's actual state back rather than trusting our own
+      // flag, so the button can never visually drift out of sync.
+      isMuted = typeof vapiClient.isMuted === "function" ? vapiClient.isMuted() : next;
+      muteBtn.classList.toggle("muted", isMuted);
+      muteBtn.setAttribute("aria-label", isMuted ? "Unmute microphone" : "Mute microphone");
+      setStatus(isMuted ? "Muted — type your message below" : "On the call — watch the bar below while you speak");
+    });
 
     try {
       const { default: Vapi } = await import("https://esm.sh/@vapi-ai/web");
@@ -407,8 +566,10 @@
           vapiClient.stop();
           return;
         }
+        if (callBtn.classList.contains("connecting")) return; // already starting — ignore extra clicks
 
         callBtn.classList.add("connecting");
+        callBtn.disabled = true;
         setStatus("Requesting microphone access...");
         try {
           meterStream = await startMicMeter();
@@ -416,20 +577,34 @@
         } catch (permErr) {
           console.error("Microphone permission error:", permErr);
           callBtn.classList.remove("connecting");
+          callBtn.disabled = false;
           setStatus("Microphone blocked — click the 🔒 icon in your address bar and allow it, then refresh", true);
           return;
         }
 
         setStatus("Connecting...");
-        vapiClient.start(ASSISTANT_ID);
+        try {
+          await vapiClient.start(ASSISTANT_ID);
+        } catch (startErr) {
+          console.error("Failed to start call:", startErr);
+          callBtn.classList.remove("connecting");
+          callBtn.disabled = false;
+          setStatus("Couldn't connect — tap to try again", true);
+          stopMicMeter(meterStream);
+          meterStream = null;
+        }
       });
 
       vapiClient.on("call-start", () => {
         inCall = true;
+        isMuted = false;
         callBtn.classList.remove("connecting");
         callBtn.classList.add("active");
+        callBtn.disabled = false;
+        muteBtn.classList.remove("muted");
         setStatus("On the call — watch the bar below while you speak");
         transcriptEl.innerHTML = "";
+        showTextRow(true);
         if (vapiClient.isMuted && vapiClient.isMuted()) {
           vapiClient.setMuted(false);
         }
@@ -438,13 +613,19 @@
       vapiClient.on("call-end", () => {
         inCall = false;
         callBtn.classList.remove("active", "connecting");
+        callBtn.disabled = false;
         setStatus("Tap to call Bella");
         stopMicMeter(meterStream);
         meterStream = null;
+        showTextRow(false);
       });
 
       vapiClient.on("message", (msg) => {
         if (msg.type === "transcript" && msg.transcriptType === "final") {
+          // Messages sent via the text box are added to the transcript
+          // locally in sendTypedMessage() already (add-message doesn't
+          // come back through the transcript pipeline), so this only
+          // ever fires for real spoken audio from either side.
           addLine(msg.role === "user" ? "You" : "Bella", msg.transcript);
         }
       });
@@ -453,9 +634,11 @@
         console.error("Vapi call error:", e);
         inCall = false;
         callBtn.classList.remove("active", "connecting");
+        callBtn.disabled = false;
         setStatus("Something went wrong — tap to try again", true);
         stopMicMeter(meterStream);
         meterStream = null;
+        showTextRow(false);
       });
 
     } catch (err) {

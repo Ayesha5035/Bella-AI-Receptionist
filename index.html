@@ -524,6 +524,46 @@
     padding:3px 9px;
     border-radius:100px;
   }
+    .service-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0 0;
+    width: 100%;
+  }
+  .service-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .service-list li:last-child {
+    border-bottom: none;
+  }
+  .service-list .service-name {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .service-list .service-price {
+    color: #D8567E;
+    font-weight: 600;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .service-card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 18px;
+    margin: 0 0 4px;
+    color: #211737;
+  }
+  .service-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-dim);
+    margin: 0 0 8px;
+  }
 
   /* ---------- Footer strip ---------- */
   footer.site-footer{
@@ -691,7 +731,7 @@
     <p id="hint" class="hint">Start the call, then speak or type — Bella replies by voice either way. Tap the mic icon to mute yourself and switch to typing only.</p>
   </div>
 
-   <!-- ---------- Services ---------- -->
+       <!-- ---------- Services ---------- -->
   <section id="services">
     <div class="section-head">
       <h2>Our <em>Services</em></h2>
@@ -704,63 +744,16 @@
         <div class="service-icon pink">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
         </div>
-        <div class="service-price">$60</div>
-        <h3>Women's Haircut</h3>
-        <p>Expert cut and style tailored to your face shape and personal taste.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon lav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
-        </div>
-        <div class="service-price">$40</div>
-        <h3>Men's Haircut</h3>
-        <p>Clean, precise cuts by skilled stylists in a relaxed setting.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon blue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M15 9h.01M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/></svg>
-        </div>
-        <div class="service-price">From $120</div>
-        <h3>Hair Coloring</h3>
-        <p>Full-colour transformations with premium, fade-resistant products. Min. 2 hrs.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon pink">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.6L19 10l-5.2 1.4L12 17l-1.8-5.6L5 10l5.2-1.4L12 3z"/><path d="M19 3l.6 1.9L21.5 5.5l-1.9.6L19 8l-.6-1.9-1.9-.6 1.9-.6L19 3z"/></svg>
-        </div>
-        <div class="service-price">From $120</div>
-        <h3>Highlights</h3>
-        <p>Balayage, foils, and everything in between for a sun-kissed glow.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon lav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
-        </div>
-        <div class="service-price">From $150</div>
-        <h3>Keratin Treatment</h3>
-        <p>Smooth, frizz-free hair with our nourishing keratin complex.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon blue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2 4 3 4 6a4 4 0 0 1-8 0c0-3 2.5-4 4-6z"/><path d="M12 12v10M8 22h8"/></svg>
-        </div>
-        <div class="service-price">From $80</div>
-        <h3>Hair Spa</h3>
-        <p>Deep conditioning and scalp massage to restore vitality.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon pink">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2 4 3 4 6a4 4 0 0 1-8 0c0-3 2.5-4 4-6z"/><path d="M12 12v10M8 22h8"/></svg>
-        </div>
-        <div class="service-price">From $50</div>
-        <h3>Hair Styling</h3>
-        <p>Blowouts, updos, curls – perfect for any occasion.</p>
+        <h3>Hair Services</h3>
+        <ul class="service-list">
+          <li><span class="service-name">Women's Haircut</span> <span class="service-price">$60</span></li>
+          <li><span class="service-name">Men's Haircut</span> <span class="service-price">$40</span></li>
+          <li><span class="service-name">Hair Coloring</span> <span class="service-price">From $120</span></li>
+          <li><span class="service-name">Highlights</span> <span class="service-price">From $120</span></li>
+          <li><span class="service-name">Keratin Treatment</span> <span class="service-price">From $150</span></li>
+          <li><span class="service-name">Hair Spa</span> <span class="service-price">From $80</span></li>
+          <li><span class="service-name">Hair Styling</span> <span class="service-price">From $50</span></li>
+        </ul>
       </div>
 
       <!-- Skin & Face -->
@@ -768,99 +761,63 @@
         <div class="service-icon lav">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>
         </div>
-        <div class="service-price">From $85</div>
-        <h3>Facial</h3>
-        <p>Restore radiance with our signature deep-cleanse treatment.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon blue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2 4 3 4 6a4 4 0 0 1-8 0c0-3 2.5-4 4-6z"/><path d="M12 12v10M8 22h8"/></svg>
-        </div>
-        <div class="service-price">From $85</div>
-        <h3>Hydra Facial</h3>
-        <p>Hydration boost with gentle exfoliation and serums.</p>
+        <h3>Skin &amp; Face</h3>
+        <ul class="service-list">
+          <li><span class="service-name">Facial</span> <span class="service-price">From $85</span></li>
+          <li><span class="service-name">Hydra Facial</span> <span class="service-price">From $85</span></li>
+        </ul>
       </div>
 
       <!-- Body & Waxing -->
       <div class="service-card">
-        <div class="service-icon pink">
+        <div class="service-icon blue">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2 4 3 4 6a4 4 0 0 1-8 0c0-3 2.5-4 4-6z"/><path d="M12 12v10M8 22h8"/></svg>
         </div>
-        <div class="service-price">From $40</div>
-        <h3>Waxing</h3>
-        <p>Full-body waxing with gentle, skin-friendly formulas.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon lav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2 4 3 4 6a4 4 0 0 1-12 0c0-3 2.5-4 4-6z"/><path d="M12 12v10M8 22h8"/></svg>
-        </div>
-        <div class="service-price">From $100</div>
-        <h3>Massage</h3>
-        <p>Relaxing body massages to ease tension and renew energy.</p>
+        <h3>Body &amp; Waxing</h3>
+        <ul class="service-list">
+          <li><span class="service-name">Waxing</span> <span class="service-price">From $40</span></li>
+          <li><span class="service-name">Massage</span> <span class="service-price">From $100</span></li>
+        </ul>
       </div>
 
       <!-- Nail Services -->
       <div class="service-card">
-        <div class="service-icon blue">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2 4 3 4 6a4 4 0 0 1-8 0c0-3 2.5-4 4-6z"/><path d="M12 12v10M8 22h8"/></svg>
-        </div>
-        <div class="service-price">$35</div>
-        <h3>Manicure</h3>
-        <p>Flawless nails and cuticle care, finished with your choice of polish.</p>
-      </div>
-
-      <div class="service-card">
         <div class="service-icon pink">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2 4 3 4 6a4 4 0 0 1-8 0c0-3 2.5-4 4-6z"/><path d="M12 12v10M8 22h8"/></svg>
         </div>
-        <div class="service-price">$45</div>
-        <h3>Pedicure</h3>
-        <p>Complete foot care, smoothing and polish for beautiful feet.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon lav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2 4 3 4 6a4 4 0 0 1-8 0c0-3 2.5-4 4-6z"/><path d="M12 12v10M8 22h8"/></svg>
-        </div>
-        <div class="service-price">$30</div>
-        <h3>Nail Care</h3>
-        <p>Shaping, buffing, and cuticle grooming for healthy nails.</p>
+        <h3>Nail Services</h3>
+        <ul class="service-list">
+          <li><span class="service-name">Manicure</span> <span class="service-price">$35</span></li>
+          <li><span class="service-name">Pedicure</span> <span class="service-price">$45</span></li>
+          <li><span class="service-name">Nail Care</span> <span class="service-price">$30</span></li>
+        </ul>
       </div>
 
       <!-- Brow Services -->
       <div class="service-card">
-        <div class="service-icon blue">
+        <div class="service-icon lav">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2 4 3 4 6a4 4 0 0 1-8 0c0-3 2.5-4 4-6z"/><path d="M12 12v10M8 22h8"/></svg>
         </div>
-        <div class="service-price">$20</div>
-        <h3>Eyebrow Threading</h3>
-        <p>Precise, clean arches that frame your face perfectly.</p>
+        <h3>Brow Services</h3>
+        <ul class="service-list">
+          <li><span class="service-name">Eyebrow Threading</span> <span class="service-price">$20</span></li>
+        </ul>
       </div>
 
       <!-- Makeup Services -->
       <div class="service-card">
-        <div class="service-icon pink">
+        <div class="service-icon blue">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2 4 3 4 6a4 4 0 0 1-8 0c0-3 2.5-4 4-6z"/><path d="M12 12v10M8 22h8"/></svg>
         </div>
-        <div class="service-price">From $250</div>
-        <h3>Bridal Makeup</h3>
-        <p>Flawless, long-lasting bridal look. Consultation required before booking.</p>
-      </div>
-
-      <div class="service-card">
-        <div class="service-icon lav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 2 4 3 4 6a4 4 0 0 1-8 0c0-3 2.5-4 4-6z"/><path d="M12 12v10M8 22h8"/></svg>
-        </div>
-        <div class="service-price">From $100</div>
-        <h3>Party Makeup</h3>
-        <p>Bold, glamorous looks for events, nights out, and celebrations.</p>
+        <h3>Makeup Services</h3>
+        <ul class="service-list">
+          <li><span class="service-name">Bridal Makeup</span> <span class="service-price">From $250</span></li>
+          <li><span class="service-name">Party Makeup</span> <span class="service-price">From $100</span></li>
+        </ul>
       </div>
 
     </div>
   </section>
-
   <!-- ---------- Opening hours ---------- -->
   <section id="hours">
     <div class="section-head">
